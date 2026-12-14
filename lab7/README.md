@@ -53,3 +53,20 @@ const qtyStyle = {
   then apply with style attribute and pass the object
   
 3. inline - in this method we use 2 curly bracket with style attribute. All the CSS property must be sinlge word. for ex: text-align becomes textAlign(camel case)
+
+## Add Tailwind CSS to React (Vite)
+1. Open terminal and navigate to the `frontend` folder.
+2. Install Tailwind CSS:
+   `npm install tailwindcss @tailwindcss/vite`
+3. Open `vite.config.js`, import `tailwindcss` from `@tailwindcss/vite`, and add `tailwindcss()` to `plugins`:
+```js
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+})
+```
+4. Replace the contents of `src/index.css` with:
+   `@import "tailwindcss";`
